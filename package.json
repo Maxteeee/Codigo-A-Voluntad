@@ -1,0 +1,38 @@
+{
+  "name": "codigo-a-voluntad",
+  "version": "1.0.0",
+  "main": "index.js",
+  "workspaces": [
+    "packages/*"
+  ],
+  "scripts": {
+    "start:backend": "npm start --workspace=backend",
+    "dev:backend": "npm run dev --workspace=backend",
+    "start:frontend": "npm start --workspace=frontend",
+    "start:dev": "concurrently \"npm run dev:backend\" \"npm run start:frontend\"",
+    "lint": "eslint .",
+    "format": "prettier . --write",
+    "test:backend": "npm run test --workspace=backend",
+    "test:backend:domain": "npm run test:domain --workspace=backend",
+    "test:backend:services": "npm run test:services --workspace=backend",
+    "seed": "npm run seed --workspace=backend",
+    "db": "docker compose up -d mongo",
+    "docker:up": "docker compose up -d --build",
+    "db:stop": "docker compose stop mongo",
+    "backend:stop": "docker compose stop backend",
+    "docker:stop": "docker compose stop"
+  },
+  "keywords": [],
+  "license": "MIT",
+  "description": "Plataforma que conecta organizaciones sociales con personas que colaboran en proyectos tecnológicos. Monorepo con API Express/MongoDB y frontend React.",
+  "devDependencies": {
+    "@eslint/js": "^9.31.0",
+    "concurrently": "^9.2.0",
+    "eslint": "^9.31.0",
+    "eslint-plugin-react": "^7.37.5",
+    "globals": "^16.3.0",
+    "jest": "^27.5.1",
+    "prettier": "3.6.2"
+  },
+  "type": "commonjs"
+}
