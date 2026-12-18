@@ -154,19 +154,21 @@ El `Dockerfile` de la raíz genera una imagen única: compila el frontend y lo s
 
 | Variable | Uso |
 | --- | --- |
-| `SERVER_PORT` / `PORT` | Puerto del backend (`PORT` tiene prioridad). |
+| `SERVER_PORT` / `PORT` | Puerto del backend (`PORT` tiene prioridad). Usar `8000`: Docker Compose la necesita y sin ella el backend usa 3000, el mismo puerto del frontend. |
 | `MONGO_URI` | Conexión a MongoDB (por defecto `mongodb://localhost:27017/codigo-a-voluntad`). |
 | `JWT_SECRET` | Obligatoria, mínimo 32 caracteres. |
 | `JWT_EXPIRACION_SEGUNDOS` | Duración de la sesión (por defecto 3600). |
 | `COOKIE_SECURE` | `true` cuando se sirve por HTTPS. |
 | `ALLOWED_ORIGINS` | Orígenes del frontend separados por coma. |
 | `APP_URL` | URL pública usada en los emails de recuperación. |
+| `RECUPERACION_ENLACE_EN_CONSOLA` | Solo local: `true` muestra el enlace de recuperación en la consola del backend. Nunca en el deploy. |
 | `NOTIFICACIONES_EXTERNAS_HABILITADAS` | Activa la réplica de mensajes por email, SMS y WhatsApp. |
 | `EMAIL_PROVEEDOR`, `BREVO_*`, `GMAIL_*` | Proveedor de email. |
 | `TWILIO_*` | SMS y WhatsApp. |
 | `WEBHOOK_ENCRYPTION_KEY`, `WEBHOOK_ALLOWED_HOSTS` | Webhooks salientes. |
 | `LINKEDIN_*` | Integración con LinkedIn. |
 | `REACT_APP_API_URL` | URL de la API para el frontend (`packages/frontend/.env.local`). |
+| `REACT_APP_PUBLIC_APP_URL` | Opcional: base de los enlaces para compartir proyectos (por defecto, el origen de la página). |
 
 `.env.example` documenta cada variable. Sin las credenciales opcionales, las integraciones correspondientes quedan desactivadas.
 
